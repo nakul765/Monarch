@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="content-section" style="display: flex; justify-content: center; align-items: center; min-height: 90vh;">
+        <div class="blueprint-card" style="max-width: 700px; width: 100%;">
+            <div class="scan-line"></div>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="font-family: var(--font-header); color: var(--neon-glow); font-size: 1.8rem;">UPLOAD SPECIMEN DATA</h1>
+                <p style="font-size: 0.7rem; color: var(--blueprint-blue); letter-spacing: 2px;">CLASSIFIED TITAN REGISTRATION</p>
+            </div>
+            
+            <form action="{{ url_for('add_monster') }}" method="POST" enctype="multipart/form-data">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">SPECIMEN NAME</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div style="border: 1px dashed var(--blueprint-blue); padding: 20px; margin-bottom: 20px; background: rgba(0,0,0,0.2);">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 15px;">VISUAL DATA SOURCE</label>
+                    <div class="responsive-grid" style="gap: 15px;">
+                        <div>
+                            <span style="font-size: 0.7rem; color: #b0c4de;">A: FILE UPLOAD</span>
+                            <input type="file" name="image" style="border: none; padding: 5px 0;">
+                        </div>
+                        <div>
+                            <span style="font-size: 0.7rem; color: #b0c4de;">B: IMAGE URL</span>
+                            <input type="text" name="image_url" placeholder="https://..." style="margin-bottom: 0;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="responsive-grid" style="margin-bottom: 20px;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">TYPE</label>
+                        <input type="text" name="type" placeholder="e.g. Apex Predator">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">HEIGHT (METERS)</label>
+                        <input type="text" name="height" placeholder="e.g. 119m">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">PRIMARY POWER</label>
+                    <input type="text" name="power" placeholder="e.g. Atomic Breath">
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">OBSERVATION NOTES</label>
+                    <textarea name="description" required style="height: 120px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-signup" style="width: 100%; padding: 18px; border: none; cursor: pointer;">TRANSMIT DATA</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

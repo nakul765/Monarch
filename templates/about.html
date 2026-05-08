@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block body %}
+    <style>
+        /* --- About Page Specific Layout --- */
+        .about-hero {
+            min-height: 50vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, rgba(0, 119, 182, 0.2) 0%, transparent 70%);
+            border-bottom: 1px solid var(--blueprint-blue);
+        }
+
+        .about-hero h1 {
+            font-family: var(--font-header);
+            font-size: clamp(2rem, 8vw, 4rem);
+            text-shadow: 0 0 20px var(--neon-glow);
+            margin-bottom: 10px;
+        }
+
+        /* --- Mission/Vision UI Panels --- */
+        .mv-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .hud-panel {
+            background: rgba(0, 43, 68, 0.3);
+            border: 1px solid var(--blueprint-blue);
+            padding: 30px;
+            /* Simplified polygon for better mobile rendering */
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+            transition: 0.3s;
+        }
+
+        /* --- Tech Icons Grid --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-item {
+            border: 1px dashed var(--blueprint-blue);
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* --- Responsive Timeline --- */
+        .timeline-vertical {
+            margin-top: 60px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-vertical::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--blueprint-blue);
+        }
+
+        .event { margin-bottom: 40px; position: relative; }
+
+        .event::after {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background: var(--neon-glow);
+            border-radius: 50%;
+        }
+
+        /* --- Team Grid --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            border: 1px solid var(--blueprint-blue);
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, transparent, rgba(0, 119, 182, 0.1));
+        }
+    </style>
+
+    <header class="about-hero">
+        <h1>ABOUT MONARCH</h1>
+        <p style="letter-spacing: 2px; color: var(--neon-glow); font-size: 0.8rem;">SATELLITE LINK: ESTABLISHED | CLEARANCE: LEVEL 5</p>
+    </header>
+
+    <section class="content-section">
+        <div class="blueprint-card" style="border-style: double;">
+            <h2 class="section-header">Organizational Overview</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                MONARCH was founded in 1946. We are a secret scientific coalition dedicated to the study and surveillance of <strong>Titans</strong>.
+            </p>
+        </div>
+
+        <div class="mv-container">
+            <div class="hud-panel">
+                <h3 style="color: var(--neon-glow); font-family: var(--font-header);">OUR MISSION</h3>
+                <p>To identify, track, and contain Titan activity globally.</p>
+            </div>
+            <div class="hud-panel">
+                <h3 style="color: var(--neon-glow); font-family: var(--font-header);">OUR VISION</h3>
+                <p>Coexistence through the "Hollow Earth" equilibrium.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="background: rgba(0,0,0,0.3);">
+        <h2 class="section-header">Infrastructure</h2>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <span style="font-size: 2.5rem;">🛰️</span>
+                <h4>Satellites</h4>
+                <p>Thermal imaging for emergence detection.</p>
+            </div>
+            <div class="tech-item">
+                <span style="font-size: 2.5rem;">🌍</span>
+                <h4>Network</h4>
+                <p>Over 50 containment outposts global grid.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="text-align: center;">
+        <div class="blueprint-card" style="padding: 40px; border: 2px solid var(--neon-glow);">
+            <h2 style="font-family: var(--font-header); margin-bottom: 20px;">ACCESS DATABASE</h2>
+            <a href="/monsters" class="btn-signup" style="padding: 15px 30px; display: inline-block;">EXPLORE DATABASE</a>
+        </div>
+    </section>
+{% endblock %}

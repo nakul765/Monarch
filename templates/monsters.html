@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+    <div style="text-align: center; padding: 60px 20px;">
+        <h1 style="font-family: var(--font-header); font-size: clamp(2rem, 6vw, 3.5rem); color: var(--neon-glow);">TITAN DATABASE</h1>
+        <p style="font-size: 0.8rem; letter-spacing: 2px;">CLASSIFIED: ACCESS LEVEL 5 REQUIRED</p>
+    </div>
+
+    <div style="padding: 0 5% 20px; text-align: right;">
+        <a href="{{ url_for('add_monster') }}" class="btn-signup" style="padding: 10px 20px;">+ Add Entry</a>
+    </div>
+
+    <section class="content-section responsive-grid" style="padding-top: 0;">
+        {% for monster in monsters %}
+        <a href="{{ url_for('monster_detail', monster_id=monster.id) }}" style="text-decoration: none; color: inherit;">
+            <div class="blueprint-card">
+                <div class="scan-line"></div>
+                <div style="width: 100%; height: 200px; overflow: hidden; border-bottom: 1px solid var(--blueprint-blue);">
+                    <img src="{{ url_for('static', filename='uploads/' + monster.image) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3 style="color: var(--neon-glow); font-family: var(--font-header); margin-top: 15px;">{{ monster.name }}</h3>
+                <p style="font-size: 0.8rem; color: #b0c4de;">{{ monster.type }}</p>
+            </div>
+        </a>
+        {% endfor %}
+    </section>
+{% endblock %}

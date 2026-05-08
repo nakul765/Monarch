@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="auth-container" style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <div class="auth-panel blueprint-card" style="max-width: 450px; width: 100%; background: rgba(0, 20, 40, 0.7); padding: 40px; border: 1px solid var(--blueprint-blue); backdrop-filter: blur(15px);">
+            <div class="scan-line"></div>
+            <div class="auth-header" style="text-align: center; margin-bottom: 30px;">
+                <h1 style="font-family: var(--font-header); color: var(--neon-glow); font-size: 1.8rem;">SECURE ACCESS</h1>
+                <p style="font-size: 0.7rem; color: var(--blueprint-blue);">AUTHORIZED PERSONNEL ONLY</p>
+            </div>
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-group" style="margin-bottom: 25px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); text-transform: uppercase;">Terminal Identity (Email)</label>
+                    <input name="email" type="email" style="width: 100%; background: rgba(0, 212, 255, 0.05); border: none; border-bottom: 1px solid var(--blueprint-blue); padding: 12px; color: white;" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 25px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); text-transform: uppercase;">Access Cipher (Password)</label>
+                    <input name="password" type="password" style="width: 100%; background: rgba(0, 212, 255, 0.05); border: none; border-bottom: 1px solid var(--blueprint-blue); padding: 12px; color: white;" required>
+                </div>
+                <button type="submit" class="auth-btn" style="width: 100%; padding: 15px; background: transparent; border: 1px solid var(--neon-glow); color: var(--neon-glow); cursor: pointer;">Establish Link</button>
+            </form>
+            <div class="register-link" style="text-align: center; margin-top: 20px;">
+                New operative? <a href="{{ url_for('signup') }}" style="color: var(--neon-glow); text-decoration: none;">Register for Clearance</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

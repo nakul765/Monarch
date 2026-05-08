@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+    <div style="display: flex; align-items: center; justify-content: center; min-height: 90vh; padding: 20px;">
+        <div class="auth-panel blueprint-card" style="max-width: 480px; width: 100%;">
+            <div class="scan-line"></div>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="font-family: var(--font-header); color: var(--neon-glow); font-size: 1.8rem;">NEW CLEARANCE</h1>
+            </div>
+            <form action="{{ url_for('signup') }}" method="POST">
+                <input name="name" type="text" placeholder="FULL NAME" style="width: 100%; margin-bottom: 20px; padding: 12px;" required>
+                <input name="email" type="email" placeholder="EMAIL ADDRESS" style="width: 100%; margin-bottom: 20px; padding: 12px;" required>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <input name="password" type="password" placeholder="CIPHER" style="width: 100%; padding: 12px;" required>
+                    <input name="confirm_password" type="password" placeholder="CONFIRM" style="width: 100%; padding: 12px;" required>
+                </div>
+                <button type="submit" class="btn-signup" style="width: 100%; margin-top: 25px; padding: 15px; border: none; cursor: pointer;">INITIATE REGISTRATION</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+    <section class="content-section">
+        <div class="blueprint-card responsive-grid" style="padding: 40px; align-items: start;">
+            <div class="scan-line"></div>
+            <div style="width: 100%;">
+                <img src="{{ url_for('static', filename='uploads/' + monster.image) }}" 
+                     style="width: 100%; border: 2px solid var(--neon-glow); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);">
+            </div>
+            <div>
+                <h1 style="color: var(--neon-glow); font-family: var(--font-header); font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 20px;">
+                    {{ monster.name }}
+                </h1>
+                <p style="font-size: 1.1rem; color: #e0f7fa; margin-bottom: 25px; line-height: 1.8;">
+                    {{ monster.description }}
+                </p>
+                <ul style="list-style: none; padding: 20px 0; border-top: 1px dashed var(--blueprint-blue); display: grid; gap: 10px;">
+                    <li><strong style="color: var(--neon-glow);">TYPE:</strong> {{ monster.type }}</li>
+                    <li><strong style="color: var(--neon-glow);">HEIGHT:</strong> {{ monster.height }}</li>
+                    <li><strong style="color: var(--neon-glow);">POWER:</strong> {{ monster.power }}</li>
+                    <li><strong style="color: var(--neon-glow);">DISCOVERED BY:</strong> {{ monster.author.name }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="blueprint-card" style="margin-top: 40px; padding: 30px;">
+            <h3 style="color: var(--neon-glow); font-family: var(--font-header); margin-bottom: 20px;">COMMUNICATIONS LOG</h3>
+            <form action="{{ url_for('add_comment', monster_id=monster.id) }}" method="POST" style="margin-bottom: 30px;">
+                <textarea name="content" placeholder="Add field report..." required></textarea>
+                <button type="submit" class="btn-signup" style="border: none; cursor: pointer; width: auto; padding: 12px 30px;">SUBMIT LOG</button>
+            </form>
+
+            <div style="max-height: 500px; overflow-y: auto; padding-right: 10px;">
+                {% for comment in monster.comments|sort(attribute='date_created', reverse=True) %}
+                    <div style="border-bottom: 1px solid rgba(0,212,255,0.1); padding: 15px 0;">
+                        <p style="margin: 0;">
+                            <strong style="color: var(--neon-glow);">{{ comment.author.name }}</strong> 
+                            <small style="color: #b0c4de; margin-left: 10px;">{{ comment.date_created.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </p>
+                        <p style="margin: 8px 0 0 0; color: #b0c4de;">{{ comment.content }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

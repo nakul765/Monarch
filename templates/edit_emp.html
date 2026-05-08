@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="content-section" style="display: flex; justify-content: center; align-items: center; min-height: 90vh;">
+        <div class="blueprint-card" style="max-width: 500px; width: 100%;">
+            <div class="scan-line"></div>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--neon-glow); font-family: var(--font-header);">MODIFY DOSSIER</h2>
+                <p style="font-size: 0.7rem; color: var(--blueprint-blue);">OPERATIVE ID: {{ employee.id }}</p>
+            </div>
+            
+            <form action="{{ url_for('edit_emp', emp_id=employee.id) }}" method="POST" enctype="multipart/form-data">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">OPERATIVE NAME</label>
+                    <input type="text" name="name" value="{{ employee.name }}" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 8px;">DESIGNATED ROLE</label>
+                    <input type="text" name="role" value="{{ employee.role }}" required>
+                </div>
+
+                <div style="border: 1px dashed var(--blueprint-blue); padding: 20px; margin-bottom: 30px; background: rgba(0,0,0,0.1);">
+                    <label style="display: block; font-size: 0.8rem; color: var(--neon-glow); margin-bottom: 10px;">IDENTITY IMAGE DATA</label>
+                    <input type="file" name="profile_image" style="border: none; margin-bottom: 10px;">
+                    <input type="text" name="profile_image_url" placeholder="Or enter image URL..." style="margin-bottom: 0;">
+                </div>
+
+                <button type="submit" class="btn-signup" style="width: 100%; padding: 15px; border: none; cursor: pointer;">UPDATE DOSSIER</button>
+            </form>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="{{ url_for('emp') }}" style="color: var(--blueprint-blue); text-decoration: none; font-size: 0.8rem; text-transform: uppercase;">← Cancel and Return</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+    <section style="min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 5% 60px 5%;">
+        <div style="width: 100%; max-width: 900px;">
+            <h1 style="font-family: 'Orbitron'; font-size: clamp(2.5rem, 10vw, 4rem); color: var(--neon-glow); line-height: 1.1; margin-bottom: 10px;">
+                SYSTEM ONLINE
+            </h1>
+            <p style="font-size: clamp(1rem, 4vw, 1.5rem); letter-spacing: clamp(2px, 1vw, 5px); margin-bottom: 30px; color: #e0f7fa;">
+                GLOBAL TITAN TRACKING NETWORK
+            </p>
+            
+            <div class="glow-divider" style="margin: 30px auto; max-width: 300px;"></div>
+            
+            <a href="{{ url_for('monsters') }}" class="btn-login" style="padding: 15px 40px; font-size: 1.1rem; display: inline-block;">
+                ACCESS DATABASE
+            </a>
+        </div>
+    </section>
+
+    <section style="padding: 40px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+        <div class="blueprint-card">
+            <div class="scan-line"></div>
+            <h3 style="font-family: var(--font-header); color: var(--neon-glow); margin-bottom: 10px;">Satellite Array</h3>
+            <p>Real-time orbital thermal imaging for rapid emergence detection.</p>
+        </div>
+        <div class="blueprint-card">
+            <div class="scan-line"></div>
+            <h3 style="font-family: var(--font-header); color: var(--neon-glow); margin-bottom: 10px;">Bio-Acoustics</h3>
+            <p>Processing Alpha-frequency vocalizations across all continents.</p>
+        </div>
+        <div class="blueprint-card">
+            <div class="scan-line"></div>
+            <h3 style="font-family: var(--font-header); color: var(--neon-glow); margin-bottom: 10px;">Hollow Earth</h3>
+            <p>Monitoring subterranean transit tunnels and gravity anomalies.</p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; border-top: 1px solid var(--blueprint-blue); opacity: 0.7;">
+        &copy; 2026 MONARCH SCIENCES | DEPT OF DEFENSE
+    </footer>
+{% endblock %}

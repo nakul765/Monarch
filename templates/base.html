@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONARCH | Global Command</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blueprint-bg"></div>
+    <nav>
+        <div class="logo">MONARCH</div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span><span></span><span></span>
+        </div>
+        
+        <div class="nav-container" id="nav-menu">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Command</a></li>
+                <li><a href="{{ url_for('about') }}">Mission</a></li>
+                {% if session.get('user') %}
+                    <li><a href="{{ url_for('monsters') }}">Database</a></li>
+                    <li><a href="{{ url_for('emp') }}">EMP</a></li>
+                {% endif %}
+            </ul>
+            <div class="nav-auth">
+                {% if session.get('user') %}
+                    <a href="{{ url_for('profile') }}" class="btn-login">Profile</a>
+                    <a href="{{ url_for('logout') }}" class="btn-signup">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-login">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn-signup">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}{% endblock %}
+
+    <script>
+        // Fix for the mobile menu toggle
+        const menu = document.getElementById('mobile-menu');
+        const nav = document.getElementById('nav-menu');
+        if (menu) {
+            menu.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
